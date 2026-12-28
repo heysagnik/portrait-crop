@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import Editor from './Editor.jsx'
-import { CheckIcon } from './icons.jsx'
+import { CheckIcon, PlusIcon } from './icons.jsx'
 import { compress, crop, decode, rotate } from './image.js'
 
 export default function App() {
@@ -17,6 +17,12 @@ export default function App() {
   function clear() {
     setStatus('')
     setSaved(false)
+  }
+
+  function reset() {
+    requestRef.current++
+    setPhoto(null)
+    clear()
   }
 
   async function open(file) {
@@ -103,7 +109,9 @@ export default function App() {
       }}
     >
       {photo ? (
-        <>
+        <section className="welcome">
+          <h1>Crop to 4:6</h1>
+          <p>Portrait JPEG, under 2 MB.</p>
           <Editor
             key={photo.id}
             ref={editorRef}
@@ -112,41 +120,43 @@ export default function App() {
             disabled={busy}
             onRotate={turn}
             onChange={clear}
+            start={
+              <button className="plain" onClick={reset} disabled={busy}>
+                New
+              </button>
+            }
+            end={
+              <button
+                className="save"
+                onClick={save}
+                disabled={busy}
+                data-state={saved ? 'saved' : busy ? 'saving' : 'idle'}
+                aria-label={saved ? 'Saved' : busy ? 'Saving' : 'Save'}
+              >
+                <span>Save</span>
+                <span className="spinner" />
+                <span>
+                  <CheckIcon />
+                </span>
+              </button>
+            }
           />
-          <header className="glass">
-            <label className="button plain">
-              New
-              {picker}
-            </label>
-            <h1>4 × 6</h1>
-            <button
-              className="save"
-              onClick={save}
-              disabled={busy}
-              data-state={saved ? 'saved' : busy ? 'saving' : 'idle'}
-              aria-label={saved ? 'Saved' : busy ? 'Saving' : 'Save'}
-            >
-              <span>Save</span>
-              <span className="spinner" />
-              <span>
-                <CheckIcon />
-              </span>
-            </button>
-          </header>
-        </>
+          <p className="note">Your photo stays on your device.</p>
+        </section>
       ) : (
         <section className="welcome">
-          <div className="glyph" aria-hidden="true" />
-          <h1>Perfect 4 × 6.</h1>
-          <p>Crop any photo to portrait, under 2 MB.</p>
-          <label className="button">
-            Choose Photo
+          <h1>Crop to 4:6</h1>
+          <p>Portrait JPEG, under 2 MB.</p>
+          <label className="drop">
+            <PlusIcon />
+            <span>Choose photo</span>
+            <small>or drop or paste one</small>
             {picker}
           </label>
-          <p className="note">Or drop or paste one. It stays on your device.</p>
+          <p className="note">Your photo stays on your device.</p>
         </section>
       )}
-      <p role="status" className={status ? 'toast glass show' : 'toast glass'}>
+      <p role="status" className={status ? 'toast surface show' : 'toast surface'}>
         {status || toastRef.current}
       </p>
     </main>

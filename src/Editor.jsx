@@ -15,7 +15,7 @@ const zoomAround = (view, scale, from, to = from) => ({
   scale,
 })
 
-export default function Editor({ image, turned, disabled, onRotate, onChange, ref }) {
+export default function Editor({ image, turned, disabled, onRotate, onChange, start, end, ref }) {
   const stageRef = useRef(null)
   const windowRef = useRef(null)
   const holderRef = useRef(null)
@@ -174,7 +174,7 @@ export default function Editor({ image, turned, disabled, onRotate, onChange, re
     drawPreview(canvasRef.current, image)
 
     const observer = new ResizeObserver(() => {
-      const width = Math.max(100, Math.min(stage.clientWidth - 32, (stage.clientHeight - 200) / 1.5))
+      const width = Math.max(100, Math.min(stage.clientWidth, stage.clientHeight / 1.5))
       const height = width * 1.5
       const fit = Math.max(width / image.width, height / image.height)
       const ratio = sizeRef.current.width ? width / sizeRef.current.width : 1
@@ -228,11 +228,12 @@ export default function Editor({ image, turned, disabled, onRotate, onChange, re
           </div>
         </div>
         <div ref={windowRef} className="window">
-          <output ref={badgeRef} className="badge glass" />
+          <output ref={badgeRef} className="badge surface" />
         </div>
       </div>
 
-      <div className={turned ? 'toolbar glass' : 'toolbar glass enter'}>
+      <div className={turned ? 'toolbar' : 'toolbar enter'}>
+        {start}
         <button ref={rotateRef} className="icon" onClick={onRotate} disabled={disabled} aria-label="Rotate" title="Rotate">
           <RotateIcon />
         </button>
@@ -260,6 +261,7 @@ export default function Editor({ image, turned, disabled, onRotate, onChange, re
         >
           <ResetIcon />
         </button>
+        {end}
       </div>
     </>
   )

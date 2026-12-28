@@ -1,5 +1,5 @@
 const Icon = ({ children, ...props }) => (
-  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>
+  <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>
     {children}
   </svg>
 )
@@ -21,5 +21,11 @@ export const ResetIcon = () => (
 export const CheckIcon = () => (
   <Icon className="check">
     <path d="M5 12.5 10 17l9-10" pathLength="1" />
+  </Icon>
+)
+
+export const PlusIcon = () => (
+  <Icon>
+    <path d="M12 5v14M5 12h14" />
   </Icon>
 )
