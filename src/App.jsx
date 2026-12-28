@@ -108,10 +108,10 @@ export default function App() {
         open(event.dataTransfer.files[0])
       }}
     >
-      {photo ? (
-        <section className="welcome">
-          <h1>Crop to 4:6</h1>
-          <p>Portrait JPEG, under 2 MB.</p>
+      <section className="welcome">
+        <h1>Crop to 4:6</h1>
+        <p>Portrait JPEG, under 2 MB.</p>
+        {photo ? (
           <Editor
             key={photo.id}
             ref={editorRef}
@@ -141,21 +141,16 @@ export default function App() {
               </button>
             }
           />
-          <p className="note">Your photo stays on your device.</p>
-        </section>
-      ) : (
-        <section className="welcome">
-          <h1>Crop to 4:6</h1>
-          <p>Portrait JPEG, under 2 MB.</p>
+        ) : (
           <label className="drop">
             <PlusIcon />
             <span>Choose photo</span>
             <small>or drop or paste one</small>
             {picker}
           </label>
-          <p className="note">Your photo stays on your device.</p>
-        </section>
-      )}
+        )}
+        <p className="note">Your photo stays on your device.</p>
+      </section>
       <p role="status" className={status ? 'toast surface show' : 'toast surface'}>
         {status || toastRef.current}
       </p>

@@ -4,8 +4,8 @@ const Icon = ({ children, ...props }) => (
   </svg>
 )
 
-export const RotateIcon = (props) => (
-  <Icon {...props}>
+export const RotateIcon = () => (
+  <Icon>
     <path d="M20 12a8 8 0 1 1-2.5-5.8" />
     <path d="M18 2.5v4h-4" />
   </Icon>

@@ -17,7 +17,6 @@ const zoomAround = (view, scale, from, to = from) => ({
 
 export default function Editor({ image, turned, disabled, onRotate, onChange, start, end, ref }) {
   const stageRef = useRef(null)
-  const windowRef = useRef(null)
   const holderRef = useRef(null)
   const canvasRef = useRef(null)
   const sliderRef = useRef(null)
@@ -80,7 +79,7 @@ export default function Editor({ image, turned, disabled, onRotate, onChange, st
   }
 
   function point(event) {
-    const box = windowRef.current.getBoundingClientRect()
+    const box = stageRef.current.getBoundingClientRect()
     return { x: event.clientX - box.left - box.width / 2, y: event.clientY - box.top - box.height / 2 }
   }
 
@@ -174,13 +173,12 @@ export default function Editor({ image, turned, disabled, onRotate, onChange, st
     drawPreview(canvasRef.current, image)
 
     const observer = new ResizeObserver(() => {
-      const width = Math.max(100, Math.min(stage.clientWidth, stage.clientHeight / 1.5))
+      const width = stage.clientWidth
       const height = width * 1.5
       const fit = Math.max(width / image.width, height / image.height)
       const ratio = sizeRef.current.width ? width / sizeRef.current.width : 1
       const { x, y, scale } = viewRef.current
       sizeRef.current = { width, height, fit }
-      stage.style.setProperty('--width', `${width}px`)
       canvasRef.current.style.width = `${image.width * fit}px`
       canvasRef.current.style.height = `${image.height * fit}px`
       apply(settle({ x: x * ratio, y: y * ratio, scale }))
@@ -227,12 +225,12 @@ export default function Editor({ image, turned, disabled, onRotate, onChange, st
             <canvas ref={canvasRef} />
           </div>
         </div>
-        <div ref={windowRef} className="window">
+        <div className="window">
           <output ref={badgeRef} className="badge surface" />
         </div>
       </div>
 
-      <div className={turned ? 'toolbar' : 'toolbar enter'}>
+      <div className="toolbar">
         {start}
         <button ref={rotateRef} className="icon" onClick={onRotate} disabled={disabled} aria-label="Rotate" title="Rotate">
           <RotateIcon />

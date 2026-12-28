@@ -38,7 +38,7 @@ p {
   margin: 0;
 }
 
-/* Start screen */
+/* Page */
 
 .welcome {
   margin: auto;
@@ -157,11 +157,7 @@ canvas {
 
 .window {
   position: absolute;
-  top: 50%;
-  left: 50%;
-  width: var(--width);
-  aspect-ratio: 2 / 3;
-  translate: -50% -50%;
+  inset: 0;
   outline: 1px solid light-dark(oklch(0 0 0 / 0.1), oklch(1 0 0 / 0.1));
   outline-offset: -1px;
   border-radius: 16px;
@@ -199,8 +195,7 @@ canvas {
 
 /* Controls */
 
-button,
-.button {
+button {
   min-height: 40px;
   display: inline-flex;
   align-items: center;
@@ -242,8 +237,6 @@ button,
 }
 
 button:active,
-.button:active,
-.button:has(:active),
 .drop:active {
   scale: 0.96;
 }
@@ -343,7 +336,6 @@ input[type='range']::-moz-range-thumb {
 }
 
 button:focus-visible,
-.button:focus-within,
 .drop:focus-within,
 input:focus-visible {
   outline: 2px solid var(--fg);
@@ -394,7 +386,6 @@ input:focus-visible {
 
 /* Motion and input preferences */
 
-.toolbar.enter,
 .stage.enter .pivot {
   animation: fade 300ms ease backwards;
 }
@@ -427,7 +418,6 @@ input:focus-visible {
   .toast,
   .drop,
   button,
-  .button,
   .save > span {
     transform: none;
     scale: 1 !important;
